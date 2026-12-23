@@ -53,7 +53,7 @@ jobs:
 | `api-key` | No* | `SPORK_API_KEY` env | Spork API key (`${{ secrets.SPORK_API_KEY }}`). *Required unless `sandbox: true`. |
 | `sandbox` | No | `false` | Use the keyless `/v1/try/screenshot` sandbox (10 free credits/week) |
 | `output-path` | No | `screenshot.png` | Output file path |
-| `viewport-preset` | No | `desktop` | `desktop`, `mobile`, or `og` |
+| `viewport-preset` | No | `desktop` | `desktop`, `mobile`, or `tablet` |
 | `full-page` | No | `false` | Capture full scrollable page (`true`/`false`) |
 | `format` | No | `png` | `png`, `webp`, or `jpeg` |
 | `block-banners` | No | `true` | Hide cookie banners and consent overlays |

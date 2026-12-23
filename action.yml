@@ -21,7 +21,7 @@ inputs:
     required: false
     default: 'screenshot.png'
   viewport-preset:
-    description: 'Viewport preset: desktop, mobile, or og.'
+    description: 'Viewport preset: desktop, mobile, or tablet.'
     required: false
     default: 'desktop'
   full-page:

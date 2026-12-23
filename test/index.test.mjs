@@ -31,7 +31,7 @@ test('screenshot-action sends binary zero-retention request and writes file + ou
       INPUT_URL: 'https://example.com',
       'INPUT_API-KEY': 'spork_live_secret_test',
       'INPUT_OUTPUT-PATH': outPath,
-      'INPUT_VIEWPORT-PRESET': 'og',
+      'INPUT_VIEWPORT-PRESET': 'tablet',
       'INPUT_FULL-PAGE': 'false',
       GITHUB_OUTPUT: ghOut,
       GITHUB_STEP_SUMMARY: ghSum,
@@ -43,7 +43,7 @@ test('screenshot-action sends binary zero-retention request and writes file + ou
   assert.equal(capturedReq.init.headers.Authorization, 'Bearer spork_live_secret_test');
   assert.equal(capturedReq.body.store, false);
   assert.equal(capturedReq.body.response, 'binary');
-  assert.equal(capturedReq.body.viewport_preset, 'og');
+  assert.equal(capturedReq.body.viewport_preset, 'tablet');
   assert.equal(result.bytes, 4);
   assert.deepEqual(Array.from(fs.readFileSync(outPath)), [137, 80, 78, 71]);
   assert.match(fs.readFileSync(ghOut, 'utf8'), /job_test123/);

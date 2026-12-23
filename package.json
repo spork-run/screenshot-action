@@ -1,0 +1,15 @@
+{
+  "name": "@spork-run/screenshot-action",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub Action to capture fast, banner-blocked website screenshots with Spork (Node 24, zero dependencies, zero Chromium install)",
+  "license": "MIT",
+  "homepage": "https://spork.run/tools/website-screenshot-api",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

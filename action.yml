@@ -1,0 +1,74 @@
+name: 'Spork Website Screenshot'
+author: 'Spork (Family Media LLC)'
+description: 'Capture fast, banner-blocked website screenshots in GitHub Actions with zero Chromium install (Node 24, zero dependencies).'
+branding:
+  icon: 'camera'
+  color: 'yellow'
+
+inputs:
+  url:
+    description: 'Public http(s) URL to capture (e.g. a deploy preview URL).'
+    required: true
+  api-key:
+    description: 'Spork API key (pass ${{ secrets.SPORK_API_KEY }} or set SPORK_API_KEY env). Omit only when sandbox is true.'
+    required: false
+  sandbox:
+    description: 'Set to "true" to use the keyless /v1/try/screenshot sandbox (10 free credits/week, no account required).'
+    required: false
+    default: 'false'
+  output-path:
+    description: 'File path where the captured screenshot will be written.'
+    required: false
+    default: 'screenshot.png'
+  viewport-preset:
+    description: 'Viewport preset: desktop, mobile, or og.'
+    required: false
+    default: 'desktop'
+  full-page:
+    description: 'Capture the full scrollable page ("true" or "false").'
+    required: false
+    default: 'false'
+  format:
+    description: 'Output image format: png, webp, or jpeg.'
+    required: false
+    default: 'png'
+  block-banners:
+    description: 'Hide cookie banners and consent overlays ("true" or "false").'
+    required: false
+    default: 'true'
+  block-ads:
+    description: 'Block common ad networks ("true" or "false").'
+    required: false
+    default: 'true'
+  selector:
+    description: 'Optional CSS selector to capture a specific element.'
+    required: false
+  store:
+    description: 'Set to "false" (default) for zero-retention binary streaming, or "true" to also return a 24h signed URL.'
+    required: false
+    default: 'false'
+  idempotency-key:
+    description: 'Optional 8-128 character Idempotency-Key for safe retries.'
+    required: false
+  base-url:
+    description: 'Spork API base URL.'
+    required: false
+    default: 'https://api.spork.run'
+
+outputs:
+  path:
+    description: 'Local file path of the saved screenshot.'
+  url:
+    description: 'Signed download URL (when store is true or sandbox mode is used).'
+  bytes:
+    description: 'Output file size in bytes.'
+  credits-used:
+    description: 'Spork credits charged for the call.'
+  latency-ms:
+    description: 'Server render latency in milliseconds.'
+  job-id:
+    description: 'Spork job identifier.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.mjs'
